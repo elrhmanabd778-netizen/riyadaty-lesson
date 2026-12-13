@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نشيد رِيَاضَتِي — درس تفاعلي للأطفال</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{
+    --green:#1faa59; --green-dark:#147a3f; --orange:#ff8c1a; --orange-dark:#e06f00;
+    --sky:#29b6f6; --sky-dark:#0288d1; --ink:#17324a; --paper:#fffdf4; --gold:#ffc107;
+  }
+  body{
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+    background:linear-gradient(180deg,#e3f6ff 0%,#eafbe9 55%,#fff6e0 100%);
+    color:var(--ink); min-height:100vh; font-size:20px; line-height:1.7;
+  }
+  header{
+    background:linear-gradient(90deg,var(--green),var(--sky));
+    color:#fff; text-align:center; padding:18px 12px 14px;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  header h1{ font-size:clamp(30px,6vw,48px); letter-spacing:.5px; text-shadow:0 2px 0 rgba(0,0,0,.15); }
+  header p{ font-size:clamp(16px,3vw,21px); opacity:.95; }
+  .topbar{
+    position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95);
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center;
+    padding:10px; box-shadow:0 2px 10px rgba(0,0,0,.10);
+  }
+  .points{
+    background:var(--gold); color:#5b4300; font-weight:800; font-size:22px;
+    border-radius:999px; padding:6px 22px; border:3px solid #ffecb3;
+    box-shadow:0 3px 0 #d9a400;
+  }
+  .points b{ font-size:26px; }
+  button{ font-family:inherit; cursor:pointer; }
+  .sound-btn{
+    background:#fff; border:3px solid var(--sky); color:var(--sky-dark);
+    font-size:18px; font-weight:700; border-radius:999px; padding:6px 18px;
+  }
+  nav{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:14px 10px 4px; max-width:980px; margin:auto; }
+  nav button{
+    border:none; border-radius:999px; padding:10px 18px; font-size:18px; font-weight:800;
+    background:#fff; color:var(--ink); box-shadow:0 3px 0 rgba(0,0,0,.15);
+    border:3px solid transparent; transition:transform .12s;
+  }
+  nav button:hover{ transform:translateY(-2px); }
+  nav button.active{ background:var(--orange); color:#fff; border-color:#ffd8ae; }
+  main{ max-width:980px; margin:auto; padding:16px 12px 30px; }
+  section.panel{
+    display:none; background:var(--paper); border-radius:26px; padding:26px 20px 30px;
+    box-shadow:0 8px 24px rgba(23,50,74,.12); border:4px solid #fff;
+    animation:pop .35s ease;
+  }
+  section.panel.show{ display:block; }
+  @keyframes pop{ from{opacity:0; transform:translateY(14px) scale(.99);} to{opacity:1; transform:none;} }
+  h2{ font-size:clamp(26px,5vw,38px); color:var(--green-dark); text-align:center; margin-bottom:8px; }
+  h2 .num{
+    display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px;
+    background:var(--orange); color:#fff; border-radius:50%; font-size:24px; vertical-align:middle;
+    margin-inline-end:8px; box-shadow:0 3px 0 var(--orange-dark);
+  }
+  .lead{ text-align:center; font-size:clamp(20px,3.6vw,26px); font-weight:700; margin:6px 0 18px; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+  .flip{
+    border:none; border-radius:22px; min-height:150px; padding:18px 12px; color:#fff;
+    font-size:22px; font-weight:800; line-height:1.6; box-shadow:0 5px 0 rgba(0,0,0,.18);
+    transition:transform .15s; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  }
+  .flip:hover{ transform:translateY(-3px) rotate(-.5deg); }
+  .flip .q{ font-size:44px; }
+  .flip .ans{ display:none; font-size:23px; }
+  .flip.open .q{ display:none; }
+  .flip.open .ans{ display:block; animation:pop .3s ease; }
+  .c1{background:linear-gradient(145deg,#22c55e,#15803d);}
+  .c2{background:linear-gradient(145deg,#fb923c,#ea580c);}
+  .c3{background:linear-gradient(145deg,#38bdf8,#0369a1);}
+  .c4{background:linear-gradient(145deg,#a78bfa,#7c3aed);}
+  .box{
+    background:#f0f9ff; border:3px dashed var(--sky); border-radius:20px;
+    padding:16px 20px; margin-top:20px; font-size:20px;
+  }
+  .box h3{ color:var(--sky-dark); font-size:24px; margin-bottom:6px; }
+  .box ul{ padding-inline-start:26px; }
+  .value{ background:#fff7e0; border-color:var(--gold); }
+  .value h3{ color:#a87400; }
+  .poem{
+    background:linear-gradient(180deg,#ffffff,#f2fff5); border:4px solid var(--green);
+    border-radius:24px; padding:22px 14px; text-align:center; margin:14px 0;
+  }
+  .verse{
+    font-size:clamp(24px,5.2vw,38px); font-weight:800; padding:10px 8px; border-radius:16px;
+    transition:background .3s, transform .3s; line-height:2;
+  }
+  .verse.lit{ background:#dcfce7; transform:scale(1.03); box-shadow:0 0 0 3px var(--green) inset; }
+  .rhyme{ border-radius:10px; padding:0 6px; transition:background .3s,color .3s; }
+  .poem.show-rhyme .rhyme{ background:var(--orange); color:#fff; box-shadow:0 3px 0 var(--orange-dark); }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:16px; }
+  .big-btn{
+    border:none; border-radius:999px; padding:14px 30px; font-size:22px; font-weight:800; color:#fff;
+    box-shadow:0 5px 0 rgba(0,0,0,.22); transition:transform .12s;
+  }
+  .big-btn:hover{ transform:translateY(-2px); }
+  .big-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22); }
+  .btn-green{ background:var(--green); } .btn-orange{ background:var(--orange); }
+  .btn-sky{ background:var(--sky-dark); } .btn-gold{ background:linear-gradient(145deg,#ffb300,#fb8c00); }
+  .feedback{ text-align:center; font-size:24px; font-weight:800; min-height:40px; margin-top:16px; }
+  .feedback.good{ color:var(--green-dark); } .feedback.try{ color:var(--orange-dark); }
+  .match-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 26px; margin-top:10px; }
+  @media (max-width:560px){ .match-grid{ gap:12px; } }
+  .col-title{ text-align:center; font-weight:800; font-size:22px; color:var(--sky-dark); }
+  .chip{
+    width:100%; border:3px solid var(--sky); background:#fff; border-radius:18px;
+    padding:14px 8px; font-size:clamp(20px,4vw,27px); font-weight:800; color:var(--ink);
+    box-shadow:0 4px 0 rgba(2,136,209,.35); transition:transform .12s, background .2s;
+  }
+  .chip:hover{ transform:translateY(-2px); }
+  .chip.sel{ background:#fff3cd; border-color:var(--gold); }
+  .chip.done{ background:#dcfce7; border-color:var(--green); color:var(--green-dark); box-shadow:0 4px 0 rgba(21,128,61,.4); pointer-events:none; }
+  .chip.shake{ animation:shake .4s; }
+  @keyframes shake{ 0%,100%{transform:none;} 25%{transform:translateX(6px);} 75%{transform:translateX(-6px);} }
+  .qcard{ background:#fff; border:3px solid #e0f2fe; border-radius:20px; padding:18px; margin-top:16px; }
+  .qcard h3{ font-size:clamp(21px,4vw,27px); margin-bottom:12px; }
+  .opts{ display:flex; flex-wrap:wrap; gap:10px; }
+  .opt{
+    border:3px solid var(--sky); background:#f0f9ff; border-radius:999px; padding:10px 22px;
+    font-size:21px; font-weight:700; color:var(--ink); transition:transform .12s;
+  }
+  .opt:hover{ transform:translateY(-2px); }
+  .opt.right{ background:#dcfce7; border-color:var(--green); color:var(--green-dark); }
+  .opt.wrong{ background:#ffe4e6; border-color:#f43f5e; color:#9f1239; animation:shake .4s; }
+  .discuss{ background:#f5f3ff; border:3px dashed #a78bfa; border-radius:20px; padding:18px; margin-top:20px; text-align:center; }
+  .discuss p{ font-size:25px; font-weight:800; color:#6d28d9; }
+  .discuss input{
+    width:min(480px,92%); font-family:inherit; font-size:22px; text-align:center; margin-top:12px;
+    padding:12px; border-radius:16px; border:3px solid #c4b5fd; outline:none;
+  }
+  .pics{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:8px; }
+  .pic{
+    background:#fff; border:4px solid #e0f2fe; border-radius:24px; padding:16px 10px 12px;
+    display:flex; flex-direction:column; align-items:center; gap:6px; transition:transform .12s;
+  }
+  .pic:hover{ transform:translateY(-3px); }
+  .pic.sel{ border-color:var(--gold); background:#fffbeb; }
+  .pic.done{ border-color:var(--green); background:#f0fdf4; pointer-events:none; }
+  .pic.shake{ animation:shake .4s; }
+  .pic svg{ width:150px; height:150px; }
+  .pic .tag{ font-size:19px; font-weight:700; color:#64748b; }
+  .pic.done .tag{ color:var(--green-dark); font-size:22px; }
+  .sent-row{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px; }
+  .sent{
+    border:3px solid var(--orange); background:#fff7ed; border-radius:999px; padding:12px 26px;
+    font-size:24px; font-weight:800; color:#9a3412; box-shadow:0 4px 0 rgba(234,88,12,.35);
+  }
+  .sent.done{ background:#dcfce7; border-color:var(--green); color:var(--green-dark); pointer-events:none; }
+  .sent.shake{ animation:shake .4s; }
+  .blank-line{ font-size:clamp(22px,4.6vw,32px); font-weight:800; text-align:center; line-height:2.1; }
+  .blank{
+    display:inline-block; min-width:130px; border-bottom:5px dotted var(--orange);
+    color:var(--orange-dark); padding:0 8px;
+  }
+  .blank.filled{ color:var(--green-dark); border-bottom-style:solid; border-color:var(--green); }
+  .tasks{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:22px; }
+  .task{ border-radius:22px; padding:18px 20px; font-size:20px; }
+  .task h3{ font-size:24px; margin-bottom:8px; }
+  .task ul{ padding-inline-start:24px; }
+  .task.class{ background:#ecfdf5; border:3px solid var(--green); }
+  .task.home{ background:#fff7ed; border:3px solid var(--orange); }
+  .badge-zone{ text-align:center; margin-top:26px; }
+  .badge{ display:none; margin:18px auto 0; max-width:420px; animation:pop .5s ease; }
+  .badge.show{ display:block; }
+  .badge svg{ width:210px; height:240px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.2)); }
+  .badge p{ font-size:26px; font-weight:800; color:var(--green-dark); margin-top:8px; }
+  .badge .score{ font-size:22px; color:#a87400; }
+  footer{
+    text-align:center; padding:22px 12px 30px; font-size:20px; font-weight:700; color:#40607c;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>نَشِيدُ رِيَاضَتِي</h1>
+  <p>هَيَّا نَلْعَبُ وَنَجْرِي وَنَقْفِزُ مَعَ الْأَصْحَابِ</p>
+</header>
+
+<div class="topbar">
+  <div class="points">نِقَاطِي: <b id="score">٠</b></div>
+  <button class="sound-btn" id="soundToggle" type="button">الصَّوْتُ: مُشَغَّل</button>
+</div>
+
+<nav id="nav">
+  <button type="button" data-sec="s1" class="active">١ التَّهْيِئَة</button>
+  <button type="button" data-sec="s2">٢ النَّشِيد وَالْغِنَاء</button>
+  <button type="button" data-sec="s3">٣ الْمَعَانِي</button>
+  <button type="button" data-sec="s4">٤ الْفَهْم</button>
+  <button type="button" data-sec="s5">٥ الصُّوَر</button>
+  <button type="button" data-sec="s6">٦ التَّقْوِيم وَالْخِتَام</button>
+</nav>
+
+<main>
+
+  <!-- ١ التهيئة -->
+  <section class="panel show" id="s1">
+    <h2><span class="num">١</span>التَّهْيِئَةُ</h2>
+    <p class="lead">لِيه الرِّيَاضَة مُهِمَّة؟ اضْغَطْ عَلَى كُلِّ بِطَاقَةٍ لِتَكْتَشِفَ السِّرَّ</p>
+    <div class="cards">
+      <button type="button" class="flip c1"><span class="q">؟</span><span class="ans">جِسْمٌ قَوِيٌّ وَصِحِّيٌّ</span></button>
+      <button type="button" class="flip c2"><span class="q">؟</span><span class="ans">قَلْبٌ نَشِيطٌ وَسَعِيدٌ</span></button>
+      <button type="button" class="flip c3"><span class="q">؟</span><span class="ans">عَقْلٌ ذَكِيٌّ وَسَرِيعُ التَّفْكِيرِ</span></button>
+      <button type="button" class="flip c4"><span class="q">؟</span><span class="ans">أَصْدِقَاءُ جُدُدٌ وَمَرَحٌ</span></button>
+    </div>
+    <div class="box">
+      <h3>مَاذَا سَنَتَعَلَّمُ الْيَوْمَ؟</h3>
+      <ul>
+        <li>أُنْشِدُ النَّشِيدَ بِإِيقَاعٍ جَمِيلٍ.</li>
+        <li>أَتَعَرَّفُ مَعَانِيَ كَلِمَاتِ النَّشِيدِ.</li>
+        <li>أَسْتَخْرِجُ الْكَلِمَاتِ الْمُتَشَابِهَةَ صَوْتِيًّا (الْقَافِيَةَ).</li>
+      </ul>
+    </div>
+    <div class="box value">
+      <h3>قِيمَتُنَا الْيَوْمَ</h3>
+      <p>الْحِفَاظُ عَلَى الصِّحَّةِ وَالنَّشَاطِ.</p>
+    </div>
+  </section>
+
+  <!-- ٢ النشيد والغناء -->
+  <section class="panel" id="s2">
+    <h2><span class="num">٢</span>النَّشِيدُ وَالْغِنَاءُ</h2>
+    <p class="lead">اِقْرَأِ النَّشِيدَ مَعَ الْإِيقَاعِ، ثُمَّ اكْتَشِفِ الْقَافِيَةَ</p>
+    <div class="poem" id="poem">
+      <div class="verse">أُحِبُّ أُحِبُّ <span class="rhyme">رِيَاضَتِي</span>، فِيهَا نَشَاطِي وَ<span class="rhyme">قُوَّتِي</span></div>
+      <div class="verse">أَجْرِي وَأَقْفِزُ عَالِيًا، وَاللَّعِبُ يَبْنِي <span class="rhyme">صِحَّتِي</span></div>
+      <div class="verse">أَلْعَبُ مَعَ أَصْحَابِي هُنَا، بِالْفَرَحِ تَكْمُلُ <span class="rhyme">سَعَادَتِي</span></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="big-btn btn-green" id="rhythmBtn">شَغِّلْ إِيقَاعَ النَّشِيدِ</button>
+      <button type="button" class="big-btn btn-orange" id="rhymeBtn">اِكْتَشِفِ الْقَافِيَةَ</button>
+    </div>
+    <p class="feedback" id="rhymeFeedback"></p>
+  </section>
+
+  <!-- ٣ المعاني -->
+  <section class="panel" id="s3">
+    <h2><span class="num">٣</span>نَشَاطُ الْمَعَانِي</h2>
+    <p class="lead">اضْغَطْ عَلَى الْكَلِمَةِ، ثُمَّ اضْغَطْ عَلَى مَعْنَاهَا الصَّحِيحِ</p>
+    <div class="match-grid" id="meaningGrid">
+      <div class="col-title">الْكَلِمَةُ</div>
+      <div class="col-title">الْمَعْنَى</div>
+    </div>
+    <p class="feedback" id="meaningFeedback"></p>
+  </section>
+
+  <!-- ٤ الفهم -->
+  <section class="panel" id="s4">
+    <h2><span class="num">٤</span>نَشَاطُ الْفَهْمِ</h2>
+    <p class="lead">اِخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ يَا بَطَلُ</p>
+    <div id="quizZone"></div>
+    <div class="discuss">
+      <p>سُؤَالُ الْمُنَاقَشَةِ: إِيه رِيَاضَتُكَ الْمُفَضَّلَةُ؟</p>
+      <input type="text" id="favSport" placeholder="اِكْتُبْ رِيَاضَتَكَ الْمُفَضَّلَةَ هُنَا">
+      <div class="btn-row">
+        <button type="button" class="big-btn btn-sky" id="favBtn">أَنَا أُحِبُّ هَذِهِ الرِّيَاضَةَ</button>
+      </div>
+      <p class="feedback" id="favFeedback"></p>
+    </div>
+  </section>
+
+  <!-- ٥ الصور -->
+  <section class="panel" id="s5">
+    <h2><span class="num">٥</span>نَشَاطُ الصُّوَرِ</h2>
+    <p class="lead">اضْغَطْ عَلَى الصُّورَةِ، ثُمَّ اضْغَطْ عَلَى الْجُمْلَةِ الْمُنَاسِبَةِ لَهَا</p>
+    <div class="pics">
+      <button type="button" class="pic" data-key="ball" aria-label="كرة قدم">
+        <svg viewBox="0 0 160 160" role="img" aria-label="كرة قدم">
+          <circle cx="80" cy="80" r="66" fill="#ffffff" stroke="#17324a" stroke-width="5"/>
+          <polygon points="80,52 104,70 95,98 65,98 56,70" fill="#17324a"/>
+          <path d="M80 52 L80 18 M104 70 L134 58 M95 98 L114 124 M65 98 L46 124 M56 70 L26 58" stroke="#17324a" stroke-width="5" fill="none"/>
+          <path d="M62 22 Q80 12 98 22 M132 44 Q142 62 138 82 M120 132 Q100 144 80 142 M40 132 Q24 118 22 96 M28 44 Q44 28 62 22" stroke="#17324a" stroke-width="4" fill="none"/>
+        </svg>
+        <span class="tag">مَاذَا أَفْعَلُ؟</span>
+      </button>
+      <button type="button" class="pic" data-key="run" aria-label="طفل يجري">
+        <svg viewBox="0 0 160 160" role="img" aria-label="طفل يجري">
+          <circle cx="104" cy="26" r="15" fill="#ffcf9e" stroke="#17324a" stroke-width="4"/>
+          <path d="M96 42 L78 78" stroke="#ff8c1a" stroke-width="15" stroke-linecap="round"/>
+          <path d="M90 52 L116 66 L128 50" stroke="#ffcf9e" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 56 L64 46 L50 60" stroke="#ffcf9e" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 78 L104 96 L100 126" stroke="#0288d1" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 78 L52 92 L30 84" stroke="#0288d1" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M100 126 L118 130 M30 84 L16 74" stroke="#e53935" stroke-width="11" stroke-linecap="round"/>
+          <path d="M8 44 H40 M4 66 H32 M10 104 H36" stroke="#29b6f6" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span class="tag">مَاذَا أَفْعَلُ؟</span>
+      </button>
+      <button type="button" class="pic" data-key="jump" aria-label="طفل يقفز">
+        <svg viewBox="0 0 160 160" role="img" aria-label="طفل يقفز">
+          <circle cx="80" cy="34" r="15" fill="#ffcf9e" stroke="#17324a" stroke-width="4"/>
+          <path d="M80 50 L80 88" stroke="#1faa59" stroke-width="15" stroke-linecap="round"/>
+          <path d="M80 60 L48 36 M80 60 L112 36" stroke="#ffcf9e" stroke-width="11" stroke-linecap="round"/>
+          <path d="M80 88 L56 112 L44 104 M80 88 L104 112 L116 104" stroke="#7c3aed" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 104 L32 112 M116 104 L128 112" stroke="#e53935" stroke-width="11" stroke-linecap="round"/>
+          <path d="M28 140 Q80 124 132 140" stroke="#1faa59" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <path d="M80 8 V0 M34 18 L28 10 M126 18 L132 10" stroke="#ffc107" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <span class="tag">مَاذَا أَفْعَلُ؟</span>
+      </button>
+    </div>
+    <div class="sent-row" id="sentRow">
+      <button type="button" class="sent" data-key="run">أَجْرِي بِسُرْعَةٍ</button>
+      <button type="button" class="sent" data-key="jump">أَقْفِزُ عَالِيًا</button>
+      <button type="button" class="sent" data-key="ball">أَلْعَبُ الْكُرَةَ</button>
+    </div>
+    <p class="feedback" id="picFeedback"></p>
+  </section>
+
+  <!-- ٦ التقويم والختام -->
+  <section class="panel" id="s6">
+    <h2><span class="num">٦</span>التَّقْوِيمُ وَالْخِتَامُ</h2>
+    <p class="lead">أَكْمِلِ الْفَرَاغَاتِ فِي النَّشِيدِ بِاخْتِيَارِ الْكَلِمَةِ الصَّحِيحَةِ</p>
+    <div id="blankZone"></div>
+    <p class="feedback" id="blankFeedback"></p>
+
+    <div class="tasks">
+      <div class="task class">
+        <h3>بِطَاقَةُ الْأَدَاءِ الصَّفِّيِّ</h3>
+        <ul>
+          <li>أُنْشِدُ النَّشِيدَ مَعَ زُمَلَائِي بِإِيقَاعٍ.</li>
+          <li>أُمَثِّلُ الْجَرْيَ وَالْقَفْزَ أَثْنَاءَ الْإِنْشَادِ.</li>
+          <li>أَذْكُرُ كَلِمَتَيْنِ مِنَ الْقَافِيَةِ.</li>
+        </ul>
+      </div>
+      <div class="task home">
+        <h3>بِطَاقَةُ الْأَدَاءِ الْمَنْزِلِيِّ</h3>
+        <ul>
+          <li>أَرْسِمُ نَفْسِي وَأَنَا أُمَارِسُ رِيَاضَتِي الْمُفَضَّلَةَ.</li>
+          <li>أَقْرَأُ النَّشِيدَ لِأُسْرَتِي بِصَوْتٍ جَمِيلٍ.</li>
+          <li>أَلْعَبُ وَأَتَحَرَّكُ كُلَّ يَوْمٍ لِأُحَافِظَ عَلَى صِحَّتِي.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="badge-zone">
+      <button type="button" class="big-btn btn-gold" id="badgeBtn">اِسْتَلِمْ وِسَامَ الْبَطَلِ الرِّيَاضِيِّ</button>
+      <div class="badge" id="badge">
+        <svg viewBox="0 0 210 240" role="img" aria-label="وسام البطل الرياضي">
+          <path d="M70 8 L105 78 L88 92 L52 22 Z" fill="#29b6f6"/>
+          <path d="M140 8 L105 78 L122 92 L158 22 Z" fill="#ff8c1a"/>
+          <circle cx="105" cy="150" r="72" fill="#ffc107" stroke="#d9a400" stroke-width="7"/>
+          <circle cx="105" cy="150" r="56" fill="#ffecb3" stroke="#ffb300" stroke-width="4"/>
+          <polygon points="105,106 118,136 150,138 125,158 134,190 105,171 76,190 85,158 60,138 92,136" fill="#fb8c00" stroke="#e65100" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <p>مَبْرُوك يَا بَطَلُ! أَنْتَ الْبَطَلُ الرِّيَاضِيُّ</p>
+        <p class="score" id="badgeScore"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>مستر عبدالرحمن سنوسي — معلم اللغة العربية</footer>
+
+<script>
+(function(){
+  "use strict";
+  var score = 0;
+  var scored = {};           // مفتاح كل إجابة صحيحة حُسبت نقاطها مرة واحدة
+  var soundOn = true;
+  var audioCtx = null;
+  var arDigits = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return arDigits[+d]; }); }
+  function renderScore(){ document.getElementById("score").textContent = arNum(score); }
+  function addPoints(key, pts){
+    if (scored[key]) return false;
+    scored[key] = true; score += pts; renderScore(); return true;
+  }
+
+  /* ===== الصوت ===== */
+  function ctx(){
+    if (!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(freq, start, dur, type, vol){
+    if (!soundOn) return;
+    var ac = ctx(); if (!ac) return;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    var t = ac.currentTime + (start || 0);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function sndGood(){ tone(659,0,.16,"triangle"); tone(880,.13,.22,"triangle"); tone(1175,.27,.3,"triangle"); }
+  function sndTry(){ tone(330,0,.18,"sine",.12); tone(262,.16,.24,"sine",.12); }
+  function sndPop(){ tone(520,0,.1,"triangle",.14); }
+  function sndFanfare(){ [523,659,784,1047,784,1047].forEach(function(f,i){ tone(f, i*.16, .3, "triangle", .2); }); }
+
+  document.getElementById("soundToggle").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "الصَّوْتُ: مُشَغَّل" : "الصَّوْتُ: صَامِت";
+    if (soundOn) sndPop();
+  });
+
+  /* ===== التنقّل بين الأقسام ===== */
+  var navBtns = document.querySelectorAll("#nav button");
+  navBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      navBtns.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      document.querySelectorAll("section.panel").forEach(function(p){ p.classList.remove("show"); });
+      document.getElementById(btn.getAttribute("data-sec")).classList.add("show");
+      sndPop();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  /* ===== ١ بطاقات التهيئة ===== */
+  document.querySelectorAll(".flip").forEach(function(card){
+    card.addEventListener("click", function(){
+      if (!card.classList.contains("open")){ card.classList.add("open"); sndPop(); }
+    });
+  });
+
+  /* ===== ٢ إيقاع النشيد والقافية ===== */
+  var verses = document.querySelectorAll(".verse");
+  var rhythmTimer = null;
+  document.getElementById("rhythmBtn").addEventListener("click", function(){
+    var btn = this;
+    if (rhythmTimer){ clearInterval(rhythmTimer); rhythmTimer = null;
+      verses.forEach(function(v){ v.classList.remove("lit"); });
+      btn.textContent = "شَغِّلْ إِيقَاعَ النَّشِيدِ"; return;
+    }
+    btn.textContent = "أَوْقِفِ الْإِيقَاعَ";
+    var beat = 0, notes = [523,587,659,784,659,587,523,440];
+    function step(){
+      verses.forEach(function(v,i){ v.classList.toggle("lit", i === (Math.floor(beat/4) % verses.length)); });
+      tone(beat % 2 === 0 ? 180 : 320, 0, .12, "square", .07);          // طبلة خفيفة
+      tone(notes[beat % notes.length], 0, .34, "triangle", .16);        // لحن بسيط
+      beat++;
+      if (beat >= 24){ clearInterval(rhythmTimer); rhythmTimer = null;
+        setTimeout(function(){ verses.forEach(function(v){ v.classList.remove("lit"); }); }, 500);
+        btn.textContent = "شَغِّلْ إِيقَاعَ النَّشِيدِ";
+      }
+    }
+    step(); rhythmTimer = setInterval(step, 460);
+  });
+  document.getElementById("rhymeBtn").addEventListener("click", function(){
+    var poem = document.getElementById("poem");
+    poem.classList.toggle("show-rhyme");
+    var fb = document.getElementById("rhymeFeedback");
+    if (poem.classList.contains("show-rhyme")){
+      fb.className = "feedback good";
+      fb.textContent = "أَحْسَنْتَ! الْقَافِيَةُ هِيَ: رِيَاضَتِي، قُوَّتِي، صِحَّتِي، سَعَادَتِي — كَلِمَاتٌ مُتَشَابِهَةٌ فِي الصَّوْتِ";
+      sndGood();
+    } else { fb.textContent = ""; }
+  });
+
+  /* ===== أداة مطابقة عامة ===== */
+  function feedback(el, ok, goodText, tryText){
+    el.className = "feedback " + (ok ? "good" : "try");
+    el.textContent = ok ? goodText : tryText;
+  }
+  function shake(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+
+  /* ===== ٣ مطابقة المعاني ===== */
+  var meanings = [
+    { word:"أَقْفِزُ",  meaning:"أَنُطُّ" },
+    { word:"قُوَّتِي", meaning:"قُدْرَتِي وَطَاقَتِي" },
+    { word:"صِحَّتِي", meaning:"سَلَامَةُ جِسْمِي" },
+    { word:"أَصْحَابِي", meaning:"أَصْدِقَائِي" }
+  ];
+  var meaningOrder = [2,0,3,1]; // ترتيب عرض المعاني مخلوطًا
+  var grid = document.getElementById("meaningGrid");
+  var selWord = null;
+  meanings.forEach(function(item, i){
+    var w = document.createElement("button");
+    w.type = "button"; w.className = "chip"; w.textContent = item.word; w.dataset.key = i;
+    var mItem = meanings[meaningOrder[i]];
+    var m = document.createElement("button");
+    m.type = "button"; m.className = "chip"; m.textContent = mItem.meaning; m.dataset.key = meaningOrder[i];
+    w.addEventListener("click", function(){
+      grid.querySelectorAll(".chip.sel").forEach(function(c){ c.classList.remove("sel"); });
+      selWord = w; w.classList.add("sel"); sndPop();
+    });
+    m.addEventListener("click", function(){
+      var fb = document.getElementById("meaningFeedback");
+      if (!selWord){ feedback(fb,false,"","اِخْتَرِ الْكَلِمَةَ أَوَّلًا يَا بَطَلُ"); return; }
+      if (selWord.dataset.key === m.dataset.key){
+        selWord.classList.remove("sel"); selWord.classList.add("done"); m.classList.add("done");
+        addPoints("meaning-" + m.dataset.key, 10);
+        feedback(fb,true,"مُمْتَاز! إِجَابَةٌ صَحِيحَةٌ، أَخَذْتَ ١٠ نِقَاطٍ","");
+        sndGood(); selWord = null;
+      } else {
+        shake(m); sndTry();
+        feedback(fb,false,"","لَيْسَ هَذَا الْمَعْنَى، حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ تَقْدِرُ");
+      }
+    });
+    grid.appendChild(w); grid.appendChild(m);
+  });
+
+  /* ===== ٤ أسئلة الفهم ===== */
+  var quiz = [
+    { q:"لِيه الشَّاعِرُ بِيحِبُّ الرِّيَاضَةَ؟",
+      opts:["لِأَنَّ فِيهَا نَشَاطَهُ وَقُوَّتَهُ","لِأَنَّهَا تَجْعَلُهُ يَنَامُ كَثِيرًا","لِأَنَّهَا تُبْعِدُهُ عَنْ أَصْحَابِهِ"], right:0 },
+    { q:"إِيه الَّذِي يَبْنِي صِحَّةَ الشَّاعِرِ؟",
+      opts:["الْجُلُوسُ الطَّوِيلُ","اللَّعِبُ","أَكْلُ الْحَلْوَى كَثِيرًا"], right:1 },
+    { q:"مَعَ مَنْ يَلْعَبُ الشَّاعِرُ؟",
+      opts:["وَحْدَهُ دَائِمًا","مَعَ الْقِطَطِ","مَعَ الْأَصْحَابِ"], right:2 }
+  ];
+  var quizZone = document.getElementById("quizZone");
+  quiz.forEach(function(item, qi){
+    var card = document.createElement("div"); card.className = "qcard";
+    var h = document.createElement("h3"); h.textContent = arNum(qi+1) + " ـ " + item.q; card.appendChild(h);
+    var opts = document.createElement("div"); opts.className = "opts";
+    var fb = document.createElement("p"); fb.className = "feedback";
+    item.opts.forEach(function(text, oi){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        if (oi === item.right){
+          b.classList.add("right");
+          opts.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; });
+          addPoints("quiz-" + qi, 10);
+          feedback(fb,true,"أَحْسَنْتَ يَا بَطَلُ! إِجَابَةٌ صَحِيحَةٌ، ١٠ نِقَاطٍ","");
+          sndGood();
+        } else {
+          b.classList.add("wrong"); sndTry();
+          feedback(fb,false,"","قَرِيبٌ! فَكِّرْ فِي كَلِمَاتِ النَّشِيدِ وَحَاوِلْ تَانِي");
+        }
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts); card.appendChild(fb); quizZone.appendChild(card);
+  });
+  document.getElementById("favBtn").addEventListener("click", function(){
+    var v = document.getElementById("favSport").value.trim();
+    var fb = document.getElementById("favFeedback");
+    if (v){
+      feedback(fb,true,"رَائِع! " + v + " رِيَاضَةٌ جَمِيلَةٌ، وَاصِلِ اللَّعِبَ وَالنَّشَاطَ","");
+      sndGood();
+    } else {
+      feedback(fb,false,"","اِكْتُبْ رِيَاضَتَكَ الْمُفَضَّلَةَ أَوَّلًا، أَوْ قُلْهَا بِصَوْتٍ عَالٍ لِزُمَلَائِكَ");
+      sndTry();
+    }
+  });
+
+  /* ===== ٥ مطابقة الصور ===== */
+  var selPic = null;
+  var picFb = document.getElementById("picFeedback");
+  document.querySelectorAll(".pic").forEach(function(pic){
+    pic.addEventListener("click", function(){
+      document.querySelectorAll(".pic.sel").forEach(function(p){ p.classList.remove("sel"); });
+      selPic = pic; pic.classList.add("sel"); sndPop();
+    });
+  });
+  document.querySelectorAll(".sent").forEach(function(sent){
+    sent.addEventListener("click", function(){
+      if (!selPic){ feedback(picFb,false,"","اِخْتَرِ الصُّورَةَ أَوَّلًا يَا بَطَلُ"); return; }
+      if (selPic.dataset.key === sent.dataset.key){
+        selPic.classList.remove("sel"); selPic.classList.add("done");
+        selPic.querySelector(".tag").textContent = sent.textContent;
+        sent.classList.add("done");
+        addPoints("pic-" + sent.dataset.key, 10);
+        feedback(picFb,true,"بْرَافُو! صُورَةٌ وَجُمْلَةٌ مُتَطَابِقَتَانِ، ١٠ نِقَاطٍ","");
+        sndGood(); selPic = null;
+      } else {
+        shake(sent); shake(selPic); sndTry();
+        feedback(picFb,false,"","انْظُرْ إِلَى الصُّورَةِ جَيِّدًا وَحَاوِلْ مَرَّةً أُخْرَى");
+      }
+    });
+  });
+
+  /* ===== ٦ إكمال الفراغات ===== */
+  var blanks = [
+    { before:"أُحِبُّ أُحِبُّ ", after:"، فِيهَا نَشَاطِي وَقُوَّتِي", opts:["رِيَاضَتِي","نَوْمِي"], right:0 },
+    { before:"أَجْرِي وَأَقْفِزُ عَالِيًا، وَاللَّعِبُ يَبْنِي ", after:"", opts:["كَسَلِي","صِحَّتِي"], right:1 },
+    { before:"أَلْعَبُ مَعَ ", after:" هُنَا، بِالْفَرَحِ تَكْمُلُ سَعَادَتِي", opts:["أَصْحَابِي","وَحْدِي"], right:0 }
+  ];
+  var blankZone = document.getElementById("blankZone");
+  var blankFb = document.getElementById("blankFeedback");
+  blanks.forEach(function(item, bi){
+    var card = document.createElement("div"); card.className = "qcard";
+    var line = document.createElement("p"); line.className = "blank-line";
+    line.appendChild(document.createTextNode(item.before));
+    var blank = document.createElement("span"); blank.className = "blank"; blank.textContent = "……";
+    line.appendChild(blank);
+    line.appendChild(document.createTextNode(item.after));
+    card.appendChild(line);
+    var opts = document.createElement("div"); opts.className = "opts";
+    opts.style.justifyContent = "center";
+    item.opts.forEach(function(text, oi){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = text;
+      b.addEventListener("click", function(){
+        if (oi === item.right){
+          b.classList.add("right");
+          blank.textContent = text; blank.classList.add("filled");
+          opts.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; });
+          addPoints("blank-" + bi, 10);
+          feedback(blankFb,true,"مُمْتَاز! أَكْمَلْتَ الْفَرَاغَ صَحِيحًا، ١٠ نِقَاطٍ","");
+          sndGood();
+        } else {
+          b.classList.add("wrong"); sndTry();
+          feedback(blankFb,false,"","لَيْسَتْ هَذِهِ الْكَلِمَةَ، غَنِّ النَّشِيدَ فِي رَأْسِكَ وَحَاوِلْ تَانِي");
+        }
+      });
+      opts.appendChild(b);
+    });
+    card.appendChild(opts); blankZone.appendChild(card);
+  });
+
+  /* ===== الوسام ===== */
+  document.getElementById("badgeBtn").addEventListener("click", function(){
+    var badge = document.getElementById("badge");
+    badge.classList.add("show");
+    document.getElementById("badgeScore").textContent =
+      "مَجْمُوعُ نِقَاطِكَ الْيَوْمَ: " + arNum(score) + " نُقْطَةً — وَاصِلِ الرِّيَاضَةَ وَالنَّشَاطَ كُلَّ يَوْمٍ";
+    sndFanfare();
+    badge.scrollIntoView({ behavior:"smooth", block:"center" });
+  });
+
+  renderScore();
+})();
+</script>
+</body>
+</html>
